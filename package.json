@@ -1,0 +1,15 @@
+{
+  "name": "briefcase-sprite-workstation-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chat + canvas demo shell with a pluggable sprite generation pipeline.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "smoke": "node scripts/smoke_test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

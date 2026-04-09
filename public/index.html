@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Briefcase Sprite Workstation Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Briefcase demo shell</p>
+          <h1>Chat + Canvas Sprite Workstation</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="newSessionBtn" class="ghost-button">New session</button>
+          <button id="editLockBtn" class="primary-button">Edit session lock</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="chat-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Conversation</p>
+              <h2>Ask for one finished character at a time</h2>
+            </div>
+            <div class="lock-chip" id="lockChip"></div>
+          </div>
+
+          <div id="messages" class="messages"></div>
+
+          <form id="composer" class="composer">
+            <textarea
+              id="promptInput"
+              rows="3"
+              placeholder="Spider-Man as a fox"
+            ></textarea>
+            <div class="composer-actions">
+              <div id="jobStatus" class="job-status hidden"></div>
+              <button id="sendBtn" type="submit" class="primary-button">Generate</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="canvas-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Canvas</p>
+              <h2>Current sprite</h2>
+            </div>
+            <div id="canvasMeta" class="canvas-meta"></div>
+          </div>
+
+          <div id="canvasStage" class="canvas-stage empty">
+            <div class="empty-state">
+              <h3>The canvas is waiting</h3>
+              <p>Generate one character and it will land here as the hero image.</p>
+            </div>
+          </div>
+
+          <div class="reel-block">
+            <div class="reel-heading">
+              <p class="eyebrow">Reel</p>
+              <h3>Recent sprites</h3>
+            </div>
+            <div id="gallery" class="gallery"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="lockDialog" class="lock-dialog">
+      <form id="lockForm" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Session lock</p>
+            <h3>Style rules for this visit</h3>
+          </div>
+          <button type="button" id="closeDialogBtn" class="ghost-button">Close</button>
+        </div>
+
+        <label>
+          <span>Art style</span>
+          <input name="artStyle" required />
+        </label>
+        <label>
+          <span>Palette</span>
+          <input name="palette" required />
+        </label>
+        <label>
+          <span>Resolution</span>
+          <input name="resolution" required />
+        </label>
+        <label>
+          <span>Animation</span>
+          <input name="animation" required />
+        </label>
+        <label>
+          <span>Output format</span>
+          <input name="outputFormat" required />
+        </label>
+
+        <div class="dialog-actions">
+          <button type="submit" class="primary-button">Save lock</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="role"></div>
+        <div class="content"></div>
+      </article>
+    </template>
+
+    <template id="thumbTemplate">
+      <button class="thumb-card" type="button">
+        <img alt="sprite thumbnail" />
+        <div class="thumb-copy">
+          <strong></strong>
+          <span></span>
+        </div>
+      </button>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
